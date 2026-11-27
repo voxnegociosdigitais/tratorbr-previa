@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre o app | TratorBr</title>
+<meta name="description" content="O app da TratorBr: TabelaBr para o valor de referência, CheckBr para o checklist com fotos e LaudoBr para o laudo com os 3 preços. Funciona sem internet.">
+<!-- compartilhar -->
+<link rel="icon" type="image/png" href="media/icone-64.png">
+<link rel="apple-touch-icon" href="media/icone-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="TratorBr">
+<meta property="og:title" content="Sobre o app | TratorBr">
+<meta property="og:description" content="O app da TratorBr: TabelaBr para o valor de referência, CheckBr para o checklist com fotos e LaudoBr para o laudo com os 3 preços. Funciona sem internet.">
+<meta property="og:url" content="https://www.tratorbr.com/sobre-app.html">
+<meta property="og:image" content="https://www.tratorbr.com/media/compartilhar.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /compartilhar -->
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{
+  --petroleo:#15383E; --noite:#0F2B30; --verde:#409535; --verde-claro:#5DB84F; --laranja:#FF6633;
+  --papel:#F3F5F4; --branco:#FFFFFF; --tinta:#15383E; --apoio:#4A6266; --linha:#D3DBDA; --erro:#B5402A;
+  --fonte:"Exo 2",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut-l:max(20px, env(safe-area-inset-left, 0px)); --gut-r:max(20px, env(safe-area-inset-right, 0px));
+  --ease:cubic-bezier(.16,1,.3,1);
+  --topo-h:112px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--fonte);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--noite)}
+::selection{background:var(--laranja);color:#1A0E08}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+@media (min-width:900px){.wrap{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
+h1,h2,h3,h4{font-family:var(--fonte);margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,56px);font-weight:800;letter-spacing:-0.025em;line-height:1.04}
+.lead{font-size:clamp(18px,1.5vw,21px);color:var(--apoio);max-width:38em;margin:20px 0 0}
+.num{font-variant-numeric:tabular-nums}
+section{padding-block:clamp(80px,10vw,140px)}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:10px;font-weight:800;font-size:17px;text-decoration:none;white-space:nowrap;border:2px solid transparent;transition:background .2s,transform .2s var(--ease),box-shadow .2s}
+.btn svg{transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:translateY(1px)}
+.btn-prim{background:var(--laranja);color:#1A0E08;box-shadow:0 2px 4px rgba(15,43,48,.18)}
+.btn-prim:hover{background:#FF7A4D}
+.btn-sec{border-color:currentColor;color:var(--tinta)}
+.btn-sec:hover{background:rgba(21,56,62,.06)}
+.escuro .btn-sec{color:var(--branco)}
+.escuro .btn-sec:hover{background:rgba(255,255,255,.08)}
+
+/* topo (sempre sólido) */
+.topo{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:50;color:var(--branco);background:var(--noite);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
+.topo img{height:32px;width:auto}
+.menu{display:flex;gap:26px;font-size:16px;font-weight:600}
+.menu a{text-decoration:none;opacity:.88;white-space:nowrap}.menu a:hover{opacity:1}
+.topo-acoes{display:flex;gap:10px;align-items:center}
+.entrar{font-size:16px;font-weight:600;text-decoration:none;padding:10px 16px}
+.topo .btn{min-height:44px;font-size:15px;padding:0 18px}
+@media (max-width:1020px){.menu{display:none}}
+.abre-menu{display:none;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;cursor:pointer;place-items:center;flex:none}
+.abre-menu i{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:background .2s}
+.abre-menu i::before,.abre-menu i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s var(--ease)}
+.abre-menu i::before{top:-6px}.abre-menu i::after{top:6px}
+.topo.aberto .abre-menu i{background:transparent}
+.topo.aberto .abre-menu i::before{transform:translateY(6px) rotate(45deg)}
+.topo.aberto .abre-menu i::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:1020px){
+ .abre-menu{display:grid}
+ .topo.aberto .menu{display:flex;flex-direction:column;gap:0;position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 112px);bottom:0;overflow-y:auto;background:var(--noite);padding:12px var(--gut-r) 32px var(--gut-l);font-size:22px;z-index:49}
+ .topo.aberto .menu a{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);opacity:1}
+ .topo.aberto .menu a[aria-current="page"]{color:var(--laranja)}
+ .topo.aberto .menu .menu-entrar{display:block}
+ .topo.aberto .menu .menu-cta{display:flex;justify-content:center;margin-top:24px;padding:16px 24px;border:0;border-radius:10px;background:var(--laranja);color:#1A0E08;font-weight:800;font-size:18px}
+}
+.menu .menu-entrar,.menu .menu-cta{display:none}
+@media (max-width:560px){.topo-acoes .btn,.entrar{display:none}.topo img{height:30px}}
+body.menu-aberto{overflow:hidden}
+@media (min-width:1021px) and (max-width:1279px){.menu{gap:14px;font-size:14px}.entrar{padding:10px 8px}}
+
+/* rodapé */
+footer{background:#0B2226;color:rgba(255,255,255,.78);padding-block:56px 32px;font-size:16px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+footer h4{margin:0 0 14px;color:var(--branco);font-size:16px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+footer a{text-decoration:none}footer a:hover{color:var(--branco)}
+footer .base{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:14px}
+footer .h4-seg{margin-top:26px}
+@media (max-width:820px){footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cta-fixo{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px var(--gut-r) calc(12px + env(safe-area-inset-bottom,0px)) var(--gut-l);background:rgba(15,43,48,.96);transform:translateY(110%);transition:transform .35s var(--ease);display:none}
+.cta-fixo .btn{width:100%}
+.cta-fixo.on{transform:none}
+@media (max-width:720px){.cta-fixo{display:block}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.historia-so{max-width:880px}
+.historia-so .fala-autor{margin-top:16px}
+.final-foto{aspect-ratio:4/3;max-width:560px}
+@media (max-width:860px){.final-foto{max-width:none}}
+
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.pg-abre{background:radial-gradient(120% 120% at 85% 20%,#1F4A51 0%,var(--petroleo) 45%,var(--noite) 100%);color:#fff;padding-top:calc(var(--topo-h) + clamp(48px,6vw,80px));padding-bottom:clamp(64px,7vw,100px);overflow:hidden}
+.pg-abre h1{font-size:clamp(40px,5vw,70px);font-weight:900;letter-spacing:-0.03em;line-height:1}
+.pg-abre h1 span{display:block;color:var(--laranja)}
+.pg-abre .lead{color:rgba(255,255,255,.86)}
+.pg-abre .lead b{color:#fff}
+.final{background:var(--noite);color:#fff}
+.final h2{font-size:clamp(34px,4.6vw,60px)}
+.final .lead{color:rgba(255,255,255,.8)}
+.link-seta{display:inline-flex;gap:8px;align-items:center;margin-top:24px;font-weight:800;text-decoration:none;border-bottom:2px solid var(--laranja);padding-bottom:2px}
+
+.sa-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:center}
+.lojas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.loja{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 20px;border-radius:10px;background:#fff;color:var(--noite);font-weight:800;font-size:16px;text-decoration:none}
+.loja svg{flex:none}
+.escuro .loja.alt{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.cel{justify-self:center;width:min(300px,80%);border:11px solid #0B1F23;border-radius:36px;background:#fff;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.75)}
+.cel img{width:100%;height:auto}
+.trio{position:relative;min-height:520px}
+.trio .doc{position:absolute;width:56%}
+.t-laudo{right:0;top:0;transform:rotate(6deg)}
+.t-check{right:22%;top:40px;transform:rotate(-4deg)}
+.trio .t-cel{position:absolute;left:0;bottom:0;width:42%;z-index:2}
+@media (max-width:860px){.trio{min-height:420px;max-width:440px;width:100%}}
+.sa-foto{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.sa-foto img{width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){.sa-grid{grid-template-columns:minmax(0,1fr)}.cel{width:min(260px,70%)}}
+/* ferramentas */
+.fer{background:var(--branco)}
+.fer-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:center}
+.fer-item+.fer-item{margin-top:clamp(64px,8vw,110px)}
+.fer-item:nth-child(even) .fer-vis{order:-1}
+.fer-nome{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:var(--verde)}
+.fer-nome i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--laranja);color:#1A0E08;font-size:15px}
+.fer-item h2{margin-top:10px;font-size:clamp(30px,3.6vw,48px)}
+.fer-item ul{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.fer-item li{display:flex;gap:12px;align-items:center;font-size:18px;font-weight:600}
+.fer-item li svg{flex:none;color:#fff;background:var(--verde);border-radius:7px;padding:3px;width:24px;height:24px}
+.fer-vis{margin:0;background:var(--papel);border-radius:22px;padding:clamp(20px,3vw,40px);display:flex;justify-content:center;align-items:center;min-height:380px;position:relative}
+.fer-vis .cel{width:min(250px,70%);box-shadow:0 30px 60px -30px rgba(15,43,48,.5)}
+.doc{background:#fff;border-radius:10px;box-shadow:0 2px 4px rgba(15,43,48,.08),0 24px 48px -24px rgba(15,43,48,.45);overflow:hidden}
+.doc img{width:100%;height:auto}
+.fer-vis .doc-a{width:min(360px,82%);transform:rotate(-2deg)}
+.fer-vis .doc-b{position:absolute;right:6%;bottom:8%;width:min(300px,62%);transform:rotate(2deg)}
+.fer-vis .tag{position:absolute;left:14px;bottom:14px;background:rgba(15,43,48,.88);color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:8px}
+@media (max-width:860px){.fer-item{grid-template-columns:minmax(0,1fr)}.fer-item:nth-child(even) .fer-vis{order:0}.fer-vis{min-height:300px}}
+/* mais */
+.mais2 h2{font-size:clamp(30px,3.6vw,46px)}
+.mais2-grid{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mais2-grid li{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:24px}
+.mais2-grid b{display:block;font-size:20px;font-weight:900}
+.mais2-grid span{display:block;margin-top:6px;color:var(--apoio);font-size:16px;line-height:1.45}
+.painel-img figcaption{padding:8px 14px;font-size:13px;color:var(--apoio);background:#fff}
+.painel-img{margin:20px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--linha);background:#fff}
+@media (max-width:960px){.mais2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.mais2-grid{grid-template-columns:minmax(0,1fr)}}
+/* offline + passos */
+.comeca{background:var(--petroleo);color:#fff}
+.comeca-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:start}
+.comeca .lead{color:rgba(255,255,255,.82)}
+.passos{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;background:rgba(255,255,255,.07);border-radius:16px;padding:18px 20px}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--laranja);color:#1A0E08;font-weight:900;font-size:20px}
+.passos b{display:block;font-size:19px}
+.passos span{display:block;color:rgba(255,255,255,.75);font-size:16px}
+.off{display:flex;gap:12px;align-items:center;margin-top:28px;font-weight:700;color:#9FD993}
+@media (max-width:860px){.comeca-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<body>
+<!-- FAIXA DE COTAÇÕES (igual em todas as páginas). Colar logo depois de <body>/antes do <header>. Valores de exemplo, mesma base da MercadoBr. -->
+<style>
+.cotacoes{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:51;height:34px;background:#0B2226;color:#E8EEED;font-family:"Exo 2",system-ui,sans-serif;font-size:13px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08)}
+.cotacoes .rotulo{flex:none;display:flex;align-items:center;gap:8px;height:100%;padding:0 14px 0 max(16px,env(safe-area-inset-left,0px));background:#0B2226;font-weight:800;letter-spacing:.02em;text-decoration:none;color:#fff;position:relative;z-index:2;box-shadow:12px 0 16px #0B2226}
+.cotacoes .rotulo i{width:7px;height:7px;border-radius:50%;background:#5DB84F;box-shadow:0 0 0 0 rgba(93,184,79,.6);animation:cot-pulsa 2s infinite}
+@keyframes cot-pulsa{70%{box-shadow:0 0 0 7px rgba(93,184,79,0)}100%{box-shadow:0 0 0 0 rgba(93,184,79,0)}}
+.cotacoes .trilho{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.cotacoes .fita{display:flex;width:max-content;animation:cot-anda 70s linear infinite}
+.cotacoes:hover .fita{animation-play-state:paused}
+.cotacoes .it{display:inline-flex;align-items:baseline;gap:7px;padding:0 20px;white-space:nowrap;text-decoration:none;color:inherit;border-right:1px solid rgba(255,255,255,.1)}
+.cotacoes .it b{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.cotacoes .it .n{opacity:.72}
+.cotacoes .sobe{color:#8FDB82}.cotacoes .desce{color:#FF8A66}.cotacoes .igual{opacity:.6}
+@keyframes cot-anda{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.cotacoes .fita{animation:none}.cotacoes .trilho{overflow-x:auto}}
+/* empurra o topo e o conteúdo para baixo da faixa */
+.topo{top:calc(env(safe-area-inset-top,0px) + 34px)!important}
+body{padding-top:0}
+</style>
+<div class="cotacoes" role="region" aria-label="Cotações do mercado">
+  <a class="rotulo" href="mercadobr.html"><i></i>MercadoBr</a>
+  <div class="trilho"><div class="fita" id="cot-fita"></div></div>
+</div>
+<script>
+(function(){
+ /* Faixa de cotações: mesma API da MercadoBr (/api/public/market-quotes). Fora do tratorbr.com usa os valores de 27/11/2026. */
+ var B=[["Dólar PTAX", "usd", "", 5.543, -3.51, "R$"], ["Soja PR", "soy", "/sc", 137.72, 2.01, "R$"], ["Milho PR", "corn", "/sc", 54.19, 3.1, "R$"], ["Boi em pé PR", "cattle", "/@", 392.28, 0.91, "R$"], ["Trigo PR", "wheat", "/sc", 80.02, 0, "R$"], ["Euro", "eur", "", 6.0246, -4.78, "R$"], ["Suíno PR", "pork", "/kg", 5.88, -2.0, "R$"], ["Farelo de soja", "soyMeal", "/t", 2274.2113, 2.58, "R$"], ["Brent", "brent", "", 115.22, -3.03, "US$"], ["Canola PR", "canola", "/sc", 150.1, 4.64, "R$"], ["Yuan", "cny", "", 0.8263, -4.54, "R$"]];
+ function n(v,m){var d=v>=1000?0:2;return m+' '+v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+ function f(x){x=Math.round((x||0)*100)/100;var c=x>0?'sobe':x<0?'desce':'igual',s=x>0?'▲ +':x<0?'▼ ':'■ ';return '<span class="'+c+'">'+s+Math.abs(x).toFixed(2).replace('.',',')+'%</span>';}
+ function pinta(L){var h=L.map(function(d){return '<a class="it" href="mercadobr.html"><span class="n">'+d[0]+'</span><b>'+n(d[3],d[5])+d[2]+'</b>'+f(d[4])+'</a>';}).join('');var el=document.getElementById('cot-fita');if(el)el.innerHTML=h+h.replace(/class="it"/g,'class="it" aria-hidden="true" tabindex="-1"');}
+ pinta(B);
+ if(location.protocol.indexOf('http')===0){fetch('/api/public/market-quotes').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(D){var M={};(D.indicators||[]).forEach(function(i){M[i.id]=i;});var L=B.map(function(d){var i=M[d[1]];return i&&i.value!=null?[d[0],d[1],d[2],i.value,i.changePercent||0,d[5]]:d;});pinta(L);}).catch(function(){});}
+})();
+</script>
+<!-- FIM FAIXA DE COTAÇÕES -->
+
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a href="index.html" aria-label="TratorBr, página inicial"><img src="media/logo-branco.svg" alt="TratorBr Negócios Agrícolas" width="218" height="32"></a>
+    <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+      <a href="sobre-app.html">Sobre o app</a>
+      <a href="planos.html">Planos</a>
+      <a href="quem-somos.html">Quem somos</a>
+      <a class="menu-entrar" href="https://www.tratorbr.com/admin/login">Entrar</a>
+      <a class="menu-cta" href="https://calendly.com/tratorbr/tratorbr">Agendar demonstração</a>
+    </nav>
+    <div class="topo-acoes">
+      <a class="entrar" href="https://www.tratorbr.com/admin/login">Entrar</a>
+      <a class="btn btn-prim" href="https://calendly.com/tratorbr/tratorbr">Agendar demonstração</a>
+      <button class="abre-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <section class="pg-abre escuro" aria-labelledby="t-abre">
+    <div class="wrap sa-grid">
+      <div>
+        <h1 id="t-abre">Avaliar máquina usada, <span>direto no celular.</span></h1>
+        <p class="lead">Consulte o valor, faça o checklist com fotos e gere o laudo com os <b>3 preços</b>. Funciona até sem internet.</p>
+        <div class="lojas"><a class="loja" href="https://apps.apple.com/br/app/tratorbr/id6748466764"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C7 7.4 5.6 8.3 4.8 9.7c-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.6-1-2.6-3.7zM14.2 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg>App Store</a><a class="loja" href="https://play.google.com/store/apps/details?id=br.com.tratorbr.TratorBR"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .5.5.8.9.6l16-9.2c.4-.2.4-.8 0-1L4.9 2.2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a></div>
+      </div>
+      <div class="trio" aria-label="Telas reais: TabelaBr no celular, CheckBr e LaudoBr">
+        <div class="doc t-laudo"><img src="media/doc-laudo-1.jpg" alt="LaudoBr real" width="1100" height="1280" fetchpriority="high"></div>
+        <div class="doc t-check"><img src="media/doc-check-1.jpg" alt="CheckBr real" width="1100" height="1304"></div>
+        <div class="cel t-cel"><img src="media/app-tabelabr.jpg" alt="TabelaBr no celular" width="736" height="1090"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fer" aria-label="Ferramentas principais">
+    <div class="wrap">
+      <article class="fer-item">
+        <div>
+          <span class="fer-nome"><i>1</i>TabelaBr</span>
+          <h2>O valor de referência na hora.</h2>
+          <ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Escolha tipo, marca, modelo e versão</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Resposta em menos de 1 minuto</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Ponto de partida para negociar</li></ul>
+        </div>
+        <figure class="fer-vis"><div class="cel"><img src="media/app-tabelabr.jpg" alt="Tela real do TabelaBr" width="736" height="1090" loading="lazy"></div><span class="tag">Tela real do app</span></figure>
+      </article>
+      <article class="fer-item">
+        <div>
+          <span class="fer-nome"><i>2</i>CheckBr</span>
+          <h2>O checklist da máquina, com fotos.</h2>
+          <ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>O app pergunta, você responde</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Foto de cada parte da máquina</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Nota de conservação no final</li></ul>
+        </div>
+        <figure class="fer-vis"><div class="doc doc-a"><img src="media/doc-check-1.jpg" alt="Primeira página de um CheckBr real" width="1100" height="1304" loading="lazy"></div><span class="tag">CheckBr real, dados ocultos</span></figure>
+      </article>
+      <article class="fer-item">
+        <div>
+          <span class="fer-nome"><i>3</i>LaudoBr</span>
+          <h2>O laudo com os 3 preços.</h2>
+          <ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Configuração, horas e estado de cada parte</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Fotos da máquina no documento</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Repasse, revenda e consumidor no final</li></ul>
+        </div>
+        <figure class="fer-vis"><div class="doc doc-a"><img src="media/doc-laudo-1.jpg" alt="Primeira página de um LaudoBr real" width="1100" height="1280" loading="lazy"></div><div class="doc doc-b"><img src="media/rec-resumo.jpg" alt="Resumo final do laudo com os 3 preços" width="1200" height="267" loading="lazy"></div><span class="tag">LaudoBr real, dados ocultos</span></figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="mais2" aria-labelledby="t-mais2">
+    <div class="wrap">
+      <h2 id="t-mais2">E ainda tem mais.</h2>
+      <ul class="mais2-grid">
+        <li><b>ParqueBr</b><span>Organize as máquinas da loja.</span></li>
+        <li><b>AnúncioBr</b><span>Anuncie e procure máquinas.</span></li>
+        <li><b>Painel Administrativo</b><span>Acompanhe a equipe pelo computador.</span></li>
+        <li><b>MercadoBr</b><span>Dólar, grãos e boi do dia.</span></li>
+      </ul>
+      <figure class="painel-img"><img src="media/painel-exemplo.jpg" alt="Painel Administrativo com o total de avaliações e o gráfico por data (números de exemplo)" width="1400" height="484" loading="lazy"><figcaption>Imagem ilustrativa, números de exemplo.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="comeca escuro" aria-labelledby="t-comeca">
+    <div class="wrap comeca-grid">
+      <div>
+        <h2 id="t-comeca">Comece em 3 passos.</h2>
+        <p class="lead">Baixe o app no celular ou no tablet.</p>
+        <div class="lojas"><a class="loja" href="https://apps.apple.com/br/app/tratorbr/id6748466764"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8C7 7.4 5.6 8.3 4.8 9.7c-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.6-1-2.6-3.7zM14.2 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg>App Store</a><a class="loja" href="https://play.google.com/store/apps/details?id=br.com.tratorbr.TratorBR"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .5.5.8.9.6l16-9.2c.4-.2.4-.8 0-1L4.9 2.2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a></div>
+        <p class="off"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Avalia sem internet e sincroniza depois.</p>
+      </div>
+      <ol class="passos">
+        <li><div><b>Baixe o app</b><span>App Store ou Google Play.</span></div></li>
+        <li><div><b>Crie sua conta</b><span>Cadastro rápido no próprio app.</span></div></li>
+        <li><div><b>Confirme o e-mail</b><span>Clique no link que chega no seu e-mail e pronto.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="final escuro" id="demo" aria-labelledby="t-final">
+    <div class="wrap">
+      <h2 id="t-final">Quer ver funcionando primeiro?</h2>
+      <p class="lead">A gente mostra o app com uma máquina do seu pátio.</p>
+      <div class="acoes">
+        <a class="btn btn-prim" href="https://calendly.com/tratorbr/tratorbr?origem=sobre_app">Agendar demonstração <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-sec" href="https://wa.me/5543991037686">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="media/logo-branco.svg" alt="TratorBr Negócios Agrícolas" width="218" height="32" style="height:32px;width:auto"><p style="margin:18px 0 0;max-width:22em">Conectando o campo à tecnologia.<br>Arapongas, PR.</p></div>
+      <div><h4>Plataforma</h4><ul><li><a href="sobre-app.html">Sobre o app</a></li><li><a href="planos.html">Planos</a></li><li><a href="planos-creditos.html">Créditos</a></li><li><a href="mercadobr.html">MercadoBr</a></li></ul></div>
+      <div><h4>Empresa e atendimento</h4><ul><li><a href="quem-somos.html">Quem somos</a></li><li><a href="ajuda.html">Central de ajuda</a></li><li><a href="contato.html">Contato</a></li><li><a href="https://www.tratorbr.com/admin/login">Painel Administrativo</a></li></ul></div>
+      <div><h4>Baixe o aplicativo</h4><ul><li><a href="https://play.google.com/store/apps/details?id=br.com.tratorbr.TratorBR">Google Play</a></li><li><a href="https://apps.apple.com/br/app/tratorbr/id6748466764">App Store</a></li></ul><h4 class="h4-seg">Acompanhe a TratorBr</h4><ul><li><a href="https://www.instagram.com/tratorbr.oficial/">Instagram</a></li><li><a href="https://www.linkedin.com/company/trator-br/">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="base"><span>© 2026 TratorBr. Todos os direitos reservados.</span><span style="display:flex;flex-wrap:wrap;gap:20px"><a href="politicas.html">Termos e privacidade</a><a href="excluir-conta.html">Excluir conta</a><a href="politicas.html#p3">Preferências de cookies</a></span></div>
+  </div>
+</footer>
+
+<div class="cta-fixo" id="cta-fixo"><a class="btn btn-prim" href="https://calendly.com/tratorbr/tratorbr?origem=sobre_app">Agendar demonstração</a></div>
+<script>(function(){var f=document.getElementById('cta-fixo');function o(){f.classList.toggle('on',window.scrollY>640)}window.addEventListener('scroll',o,{passive:true});o();})();</script>
+<script>(function(){var t=document.getElementById('topo');if(!t)return;var b=t.querySelector('.abre-menu'),m=t.querySelector('.menu');if(!b||!m)return;var aqui=location.pathname.split('/').pop()||'index.html';m.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===aqui)a.setAttribute('aria-current','page')});function f(abrir){t.classList.toggle('aberto',abrir);document.body.classList.toggle('menu-aberto',abrir);b.setAttribute('aria-expanded',abrir);b.setAttribute('aria-label',abrir?'Fechar menu':'Abrir menu')}b.addEventListener('click',function(){f(!t.classList.contains('aberto'))});m.addEventListener('click',function(e){if(e.target.closest('a'))f(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')f(false)});window.addEventListener('resize',function(){if(innerWidth>1020)f(false)})})();</script>
+</body>
+</html>

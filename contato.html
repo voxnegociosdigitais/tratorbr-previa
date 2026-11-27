@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fale com a equipe | TratorBr</title>
+<meta name="description" content="Entre em contato com a TratorBr para conhecer a plataforma, esclarecer dúvidas sobre planos ou receber orientações de uso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap">
+<style>
+:root{
+  --petroleo:#15383E; --noite:#0F2B30; --verde:#409535; --verde-claro:#5DB84F; --laranja:#FF6633; --cinza:#CDCCCC;
+  --papel:#F3F5F4; --branco:#FFFFFF; --tinta:#15383E; --apoio:#4C6468; --linha:#D6DDDC; --erro:#C0392B;
+  --fonte:"Exo 2","Exo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut-l:max(16px, env(safe-area-inset-left, 0px)); --gut-r:max(16px, env(safe-area-inset-right, 0px));
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--fonte);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--noite)}
+[hidden]{display:none!important}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+@media (min-width:900px){.wrap{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
+h1,h2,h3,h4{font-family:var(--fonte);margin:0;text-wrap:balance}
+.titulo{font-weight:800;letter-spacing:-0.025em;line-height:1.02}
+.destaque{font-style:italic;font-weight:900}
+.laranja{color:var(--laranja)} .verde{color:var(--verde)} .verde-claro{color:var(--verde-claro)}
+
+.btn{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap;transition:transform .2s var(--ease),background .2s}
+.btn:active{transform:scale(.98)}
+.btn .seta{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:transform .25s var(--ease)}
+.btn:hover .seta{transform:translate(3px,-1px) scale(1.05)}
+.btn-prim{background:var(--laranja);color:#1A0E08}
+.btn-prim .seta{background:rgba(0,0,0,.12)}
+.btn-prim:hover{background:#FF7A4D}
+.link-seta{font-weight:700;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+
+.js .rev.antes{opacity:0;transform:translateY(28px)}
+.rev{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+
+/* topo */
+.topo{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:50;transition:background .3s,box-shadow .3s;color:var(--branco)}
+.topo.solido{background:rgba(15,43,48,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
+.topo img{height:32px;width:auto}
+.menu{display:flex;gap:30px;font-size:16px;font-weight:600}
+.menu a{text-decoration:none;opacity:.9;padding-block:4px;border-bottom:2px solid transparent}.menu a:hover{opacity:1}
+.menu a[aria-current="page"]{opacity:1;border-bottom-color:var(--laranja)}
+.topo-acoes{display:flex;gap:10px;align-items:center}
+.entrar{font-size:16px;font-weight:600;text-decoration:none;padding:10px 16px}
+.topo .btn{font-size:15px;padding:6px 6px 6px 18px}.topo .btn .seta{width:32px;height:32px}
+@media (max-width:1020px){.menu{display:none}}
+.abre-menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;cursor:pointer;place-items:center;flex:none}
+.abre-menu i{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:background .2s}
+.abre-menu i::before,.abre-menu i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s var(--ease)}
+.abre-menu i::before{top:-6px}.abre-menu i::after{top:6px}
+.topo.aberto .abre-menu i{background:transparent}
+.topo.aberto .abre-menu i::before{transform:translateY(6px) rotate(45deg)}
+.topo.aberto .abre-menu i::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:1020px){
+ .abre-menu{display:grid}
+ .topo.aberto{background:rgba(15,43,48,.98)}
+ .topo.aberto .menu{display:flex;flex-direction:column;gap:0;position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 112px);bottom:0;overflow-y:auto;background:var(--noite);padding:12px var(--gut-r) 32px var(--gut-l);font-size:22px;z-index:49}
+ .topo.aberto .menu a{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);opacity:1}
+ .topo.aberto .menu a[aria-current="page"]{color:var(--laranja)}
+ .topo.aberto .menu .menu-entrar{display:block}
+}
+.menu .menu-entrar,.menu .menu-cta{display:none}
+.topo.aberto{backdrop-filter:none;-webkit-backdrop-filter:none}
+@media (max-width:1020px){.topo.aberto .menu .menu-cta{display:flex;justify-content:center;margin-top:24px;padding:16px 24px;border:0;border-radius:999px;background:var(--laranja);color:#1A0E08;font-weight:800;font-size:18px}}
+@media (max-width:560px){.topo-acoes .btn{display:none}.topo img{height:30px}}
+body.menu-aberto{overflow:hidden}
+@media (max-width:560px){.entrar{display:none}.topo .btn{font-size:14px}}
+main{padding-top:calc(112px + env(safe-area-inset-top,0px))}
+
+
+/* abertura compacta + canais */
+.abre{position:relative;background:var(--petroleo);color:var(--branco);padding-block:clamp(36px,5vw,64px) clamp(120px,12vw,168px);isolation:isolate;overflow:hidden}
+.abre::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(40% 80% at 92% 0%,rgba(93,184,79,.22),rgba(93,184,79,0) 70%),
+  radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/22px 22px}
+.abre .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:16px clamp(32px,6vw,96px);align-items:end}
+@media (max-width:900px){.abre .wrap{grid-template-columns:minmax(0,1fr)}}
+.abre h1{font-size:clamp(40px,5.4vw,78px);max-width:12ch}
+.abre .lead{margin:0;color:rgba(255,255,255,.84);font-size:clamp(18px,1.5vw,20px);max-width:28em}
+.canais{list-style:none;margin:calc(-1 * clamp(84px,9vw,124px)) 0 0;padding:0;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px;position:relative;z-index:2}
+@media (max-width:980px){.canais{grid-template-columns:minmax(0,1fr)}}
+.canal{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;padding:clamp(22px,2.4vw,30px);border-radius:24px;background:var(--branco);border:1px solid var(--linha);box-shadow:0 24px 50px rgba(15,43,48,.14);transition:transform .35s var(--ease),box-shadow .35s,border-color .3s}
+.canal:hover{transform:translateY(-4px);box-shadow:0 34px 60px rgba(15,43,48,.2);border-color:#B9C6C4}
+.canal:focus-within{border-color:var(--petroleo)}
+.canal .ic{width:52px;height:52px;border-radius:16px;background:var(--petroleo);color:var(--branco);display:grid;place-items:center;margin-bottom:14px}
+.canal .ic svg{width:24px;height:24px}
+.canal h2{font-size:16px;font-weight:700;color:var(--apoio);line-height:1.3}
+.canal .valor{font-size:clamp(20px,1.8vw,24px);font-weight:800;line-height:1.3;user-select:text;overflow-wrap:anywhere;font-style:normal}
+.canal .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:18px}
+.canal .principal::after{content:"";position:absolute;inset:0;border-radius:24px;z-index:1}
+.canal [data-copia]{position:relative;z-index:2}
+.canal.wa{background:var(--verde);border-color:var(--verde);color:var(--branco)}
+.canal.wa h2{color:rgba(255,255,255,.82)}
+.canal.wa .ic{background:var(--branco);color:var(--verde)}
+.canal.wa .mini{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:var(--branco)}
+.canal.wa .mini:hover{border-color:var(--branco)}
+.canal.wa .mini.principal{background:var(--branco);color:#173f13;border-color:var(--branco)}
+.mini{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linha);background:var(--branco);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.mini:hover{border-color:var(--petroleo)}
+.mini svg{width:16px;height:16px;flex:none}
+.mini.ok{background:var(--verde);border-color:var(--verde);color:var(--branco)}
+.mini.principal{background:var(--petroleo);border-color:var(--petroleo);color:var(--branco)}
+
+/* formulário + prévia da mensagem */
+.fale{padding-block:clamp(48px,6vw,88px) clamp(80px,10vw,130px)}
+.fale-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:32px clamp(28px,4vw,64px);align-items:start}
+@media (max-width:980px){.fale-grid{grid-template-columns:minmax(0,1fr)}}
+.previa{position:sticky;top:calc(140px + env(safe-area-inset-top,0px));border-radius:30px;overflow:hidden;background:#0B2226;box-shadow:0 30px 70px rgba(15,43,48,.25);border:8px solid #0B2226}
+@media (max-width:980px){.previa{position:static}}
+.previa .cab{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--noite);color:var(--branco)}
+.previa .cab img{width:40px;height:40px;border-radius:50%;background:var(--branco)}
+.previa .cab b{display:block;font-size:16px;line-height:1.2}
+.previa .cab span{display:block;font-size:13px;opacity:.7}
+.previa .conversa{min-height:360px;padding:22px 16px 18px;display:flex;flex-direction:column;justify-content:flex-end;background:#E7ECE6;background-image:radial-gradient(circle at 1px 1px,rgba(21,56,62,.09) 1px,transparent 1.5px);background-size:18px 18px;border-radius:22px 22px 0 0}
+.balao{align-self:flex-end;max-width:92%;background:#D6F2CC;color:#10262A;border-radius:16px 4px 16px 16px;padding:12px 14px 8px;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.08);position:relative;transition:transform .25s var(--ease)}
+.balao .vazio{color:#8AA19B}
+.balao .dado{font-weight:700}
+.balao .hora{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:4px;font-size:12px;color:#5E7A74;white-space:normal}
+.balao .hora svg{width:16px;height:16px;color:#4FA3D9}
+.balao.pulsa{transform:scale(1.015)}
+.previa .digita{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;background:#E7ECE6}
+.previa .digita i{flex:1;height:40px;border-radius:999px;background:var(--branco)}
+.previa .digita span{width:40px;height:40px;border-radius:50%;background:var(--verde);display:grid;place-items:center;color:var(--branco)}
+
+.cartao{background:var(--branco);border:1px solid var(--linha);border-radius:28px;padding:clamp(22px,3.4vw,44px);box-shadow:0 30px 70px rgba(21,56,62,.10)}
+.cartao h2.tit-form{font-size:clamp(26px,2.6vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.cartao .sub{margin:10px 0 0;color:var(--apoio);font-size:16px}
+form{margin-top:28px}
+.linha2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+@media (max-width:620px){.linha2{grid-template-columns:minmax(0,1fr)}}
+.linha2.larga{grid-template-columns:minmax(0,1fr)}
+#formulario{scroll-margin-top:calc(130px + env(safe-area-inset-top,0px))}
+.campo{margin-bottom:18px;min-width:0}
+.campo label,.campo legend{display:block;font-size:15px;font-weight:700;margin-bottom:6px;padding:0}
+.campo input,.campo select,.campo textarea{width:100%;font:inherit;font-size:17px;color:var(--tinta);background:var(--papel);border:1.5px solid var(--linha);border-radius:14px;padding:13px 16px;transition:border-color .2s,background .2s,box-shadow .2s;min-width:0}
+.campo textarea{min-height:132px;resize:vertical;line-height:1.5}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--petroleo);background:var(--branco);box-shadow:0 0 0 4px rgba(21,56,62,.1)}
+.campo input::placeholder,.campo textarea::placeholder{color:#7D8F92}
+.fone{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px}
+.fone select{padding-right:8px}
+fieldset.campo{border:0;margin:0 0 18px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:600;font-size:15px;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;border:1.5px solid var(--linha);background:var(--papel);border-radius:999px;padding:9px 16px;transition:all .2s}
+.chips label:hover span{border-color:#9FB1B0}
+.chips input:checked+span{background:var(--petroleo);border-color:var(--petroleo);color:var(--branco)}
+.chips input:focus-visible+span{outline:3px solid var(--laranja);outline-offset:2px}
+.dica{margin:12px 0 0;background:#EEF6EC;border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.45}
+.dica a{font-weight:700}
+.erro-msg{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--erro)}
+.campo.invalido input,.campo.invalido select,.campo.invalido textarea{border-color:var(--erro);background:#FDF3F2}
+.campo.invalido .chips span{border-color:#E3A9A2}
+.conta{float:right;font-size:13px;font-weight:600;color:var(--apoio)}
+.envio{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:6px}
+.envio button{border:0;cursor:pointer}
+.envio small{font-size:14px;color:var(--apoio);max-width:24em;line-height:1.4}
+.resumo-erro{margin:0 0 16px;background:#FDF3F2;color:var(--erro);border-radius:14px;padding:12px 16px;font-size:15px;font-weight:700}
+.pronto{text-align:left}
+.pronto .selo{width:64px;height:64px;border-radius:50%;background:var(--verde);color:var(--branco);display:grid;place-items:center;animation:pop .5s var(--ease) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.pronto h2{font-size:clamp(28px,2.8vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.08;margin-top:20px}
+.pronto p{color:var(--apoio);margin:12px 0 0}
+.pronto dl{margin:24px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;background:var(--papel);border-radius:16px;padding:18px 20px;font-size:16px}
+.pronto dt{font-weight:700;color:var(--apoio)}
+.pronto dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.pronto .acoes{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:28px}
+.pronto .acoes button{background:none;border:0;cursor:pointer;padding:0}
+
+/* localização */
+.local{background:var(--petroleo);color:var(--branco);padding-block:clamp(80px,10vw,140px)}
+.local-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,6vw,96px);align-items:center}
+@media (max-width:900px){.local-grid{grid-template-columns:minmax(0,1fr)}}
+.local h2{font-size:clamp(36px,4.6vw,66px)}
+.local address{font-style:normal;margin:28px 0 0;font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.4;user-select:text}
+.local address span{display:block;font-weight:500;color:rgba(255,255,255,.78);font-size:.8em}
+.local .acoes{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center;margin-top:32px}
+.local .mini{background:transparent;border-color:rgba(255,255,255,.35);color:var(--branco)}
+.local .mini:hover{border-color:var(--branco)}
+.local .mini.ok{background:var(--verde);border-color:var(--verde)}
+.mapa{position:relative;border-radius:28px;overflow:hidden;background:var(--noite);aspect-ratio:5/4;display:block;text-decoration:none;color:var(--branco);box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.mapa svg.topo-linhas{position:absolute;inset:0;width:100%;height:100%}
+.mapa .pino{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.mapa .pino svg{width:56px;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4));transition:transform .35s var(--ease)}
+.mapa:hover .pino svg{transform:translateY(-6px)}
+.mapa .onda{position:absolute;left:50%;top:46%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--laranja);animation:onda 2.4s ease-out infinite}
+.mapa .onda.b{animation-delay:1.2s}
+@keyframes onda{from{transform:scale(1);opacity:.9}to{transform:scale(7);opacity:0}}
+.mapa .ficha{position:absolute;left:clamp(16px,3vw,28px);right:clamp(16px,3vw,28px);bottom:clamp(16px,3vw,28px);background:var(--branco);color:var(--tinta);border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.mapa .ficha b{display:block;font-size:18px;line-height:1.2}
+.mapa .ficha span{display:block;font-size:14px;color:var(--apoio);line-height:1.35;margin-top:2px}
+.mapa .ficha i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--laranja);color:#1A0E08;display:grid;place-items:center;transition:transform .3s var(--ease)}
+.mapa:hover .ficha i{transform:translate(3px,-2px)}
+.mapa .cidade{position:absolute;left:clamp(16px,3vw,28px);top:clamp(16px,3vw,24px);font-size:clamp(26px,3vw,40px);font-weight:900;font-style:italic;letter-spacing:-.02em;line-height:1;color:rgba(255,255,255,.92)}
+@media (max-width:520px){.mapa{aspect-ratio:4/5}}
+
+/* final */
+.final{position:relative;overflow:hidden;padding-block:clamp(72px,9vw,120px);color:var(--branco);background:linear-gradient(120deg,#0F2B30 0%,#15383E 55%,#24502C 100%)}
+.final .wrap{position:relative;display:flex;flex-wrap:wrap;gap:28px 64px;justify-content:space-between;align-items:flex-end}
+.final h2{font-size:clamp(36px,4.6vw,68px);max-width:13ch}
+.final p{max-width:30em;font-size:19px;margin:20px 0 0;font-weight:500;color:rgba(255,255,255,.86)}
+.final .acoes{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center}
+
+
+footer{background:var(--noite);color:rgba(255,255,255,.78);padding-block:56px 32px;font-size:16px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+footer h4{margin:0 0 14px;color:var(--branco);font-size:16px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+footer a{text-decoration:none}footer a:hover{color:var(--branco)}
+footer .base{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:14px}
+@media (max-width:820px){footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+.cta-fixo{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px var(--gut-r) calc(12px + env(safe-area-inset-bottom,0px)) var(--gut-l);background:rgba(15,43,48,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(110%);transition:transform .35s var(--ease);display:none}
+.cta-fixo .btn{width:100%;justify-content:space-between}
+.cta-fixo.on{transform:none}
+@media (max-width:720px){.cta-fixo{display:block}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+footer .h4-seg{margin-top:26px}
+@media (min-width:1200px){.menu a{white-space:nowrap}}
+@media (min-width:1021px) and (max-width:1199px){.menu{gap:12px;font-size:14px}}
+</style>
+</head>
+<body>
+
+<!-- FAIXA DE COTAÇÕES (igual em todas as páginas). Colar logo depois de <body>/antes do <header>. Valores de exemplo, mesma base da MercadoBr. -->
+<style>
+.cotacoes{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:51;height:34px;background:#0B2226;color:#E8EEED;font-family:"Exo 2",system-ui,sans-serif;font-size:13px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08)}
+.cotacoes .rotulo{flex:none;display:flex;align-items:center;gap:8px;height:100%;padding:0 14px 0 max(16px,env(safe-area-inset-left,0px));background:#0B2226;font-weight:800;letter-spacing:.02em;text-decoration:none;color:#fff;position:relative;z-index:2;box-shadow:12px 0 16px #0B2226}
+.cotacoes .rotulo i{width:7px;height:7px;border-radius:50%;background:#5DB84F;box-shadow:0 0 0 0 rgba(93,184,79,.6);animation:cot-pulsa 2s infinite}
+@keyframes cot-pulsa{70%{box-shadow:0 0 0 7px rgba(93,184,79,0)}100%{box-shadow:0 0 0 0 rgba(93,184,79,0)}}
+.cotacoes .trilho{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.cotacoes .fita{display:flex;width:max-content;animation:cot-anda 70s linear infinite}
+.cotacoes:hover .fita{animation-play-state:paused}
+.cotacoes .it{display:inline-flex;align-items:baseline;gap:7px;padding:0 20px;white-space:nowrap;text-decoration:none;color:inherit;border-right:1px solid rgba(255,255,255,.1)}
+.cotacoes .it b{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.cotacoes .it .n{opacity:.72}
+.cotacoes .sobe{color:#8FDB82}.cotacoes .desce{color:#FF8A66}.cotacoes .igual{opacity:.6}
+@keyframes cot-anda{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.cotacoes .fita{animation:none}.cotacoes .trilho{overflow-x:auto}}
+/* empurra o topo e o conteúdo para baixo da faixa */
+.topo{top:calc(env(safe-area-inset-top,0px) + 34px)!important}
+body{padding-top:0}
+</style>
+<div class="cotacoes" role="region" aria-label="Cotações do mercado">
+  <a class="rotulo" href="mercadobr.html"><i></i>MercadoBr</a>
+  <div class="trilho"><div class="fita" id="cot-fita"></div></div>
+</div>
+<script>
+(function(){
+ /* Faixa de cotações: mesma API da MercadoBr (/api/public/market-quotes). Fora do tratorbr.com usa os valores de 27/11/2026. */
+ var B=[["Dólar PTAX", "usd", "", 5.543, -3.51, "R$"], ["Soja PR", "soy", "/sc", 137.72, 2.01, "R$"], ["Milho PR", "corn", "/sc", 54.19, 3.1, "R$"], ["Boi em pé PR", "cattle", "/@", 392.28, 0.91, "R$"], ["Trigo PR", "wheat", "/sc", 80.02, 0, "R$"], ["Euro", "eur", "", 6.0246, -4.78, "R$"], ["Suíno PR", "pork", "/kg", 5.88, -2.0, "R$"], ["Farelo de soja", "soyMeal", "/t", 2274.2113, 2.58, "R$"], ["Brent", "brent", "", 115.22, -3.03, "US$"], ["Canola PR", "canola", "/sc", 150.1, 4.64, "R$"], ["Yuan", "cny", "", 0.8263, -4.54, "R$"]];
+ function n(v,m){var d=v>=1000?0:2;return m+' '+v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+ function f(x){x=Math.round((x||0)*100)/100;var c=x>0?'sobe':x<0?'desce':'igual',s=x>0?'▲ +':x<0?'▼ ':'■ ';return '<span class="'+c+'">'+s+Math.abs(x).toFixed(2).replace('.',',')+'%</span>';}
+ function pinta(L){var h=L.map(function(d){return '<a class="it" href="mercadobr.html"><span class="n">'+d[0]+'</span><b>'+n(d[3],d[5])+d[2]+'</b>'+f(d[4])+'</a>';}).join('');var el=document.getElementById('cot-fita');if(el)el.innerHTML=h+h.replace(/class="it"/g,'class="it" aria-hidden="true" tabindex="-1"');}
+ pinta(B);
+ if(location.protocol.indexOf('http')===0){fetch('/api/public/market-quotes').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(D){var M={};(D.indicators||[]).forEach(function(i){M[i.id]=i;});var L=B.map(function(d){var i=M[d[1]];return i&&i.value!=null?[d[0],d[1],d[2],i.value,i.changePercent||0,d[5]]:d;});pinta(L);}).catch(function(){});}
+})();
+</script>
+<!-- FIM FAIXA DE COTAÇÕES -->
+
+<header class="topo solido" id="topo">
+  <div class="wrap">
+    <a href="index.html" aria-label="TratorBr, página inicial"><img src="media/logo-branco.svg" alt="TratorBr Negócios Agrícolas" width="218" height="32"></a>
+    <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+      <a href="sobre-app.html">Sobre o app</a>
+      <a href="planos.html">Planos</a>
+      <a href="quem-somos.html">Quem somos</a>
+      <a class="menu-entrar" href="https://www.tratorbr.com/admin/login">Entrar</a>
+      <a class="menu-cta" href="https://calendly.com/tratorbr/tratorbr">Agendar demonstração</a>
+    </nav>
+    <div class="topo-acoes">
+      <a class="entrar" href="https://www.tratorbr.com/admin/login">Entrar</a>
+      <a class="btn btn-prim" href="https://calendly.com/tratorbr/tratorbr">Agendar demonstração<span class="seta" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <button class="abre-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="abre" aria-labelledby="t-fale">
+    <div class="wrap">
+      <h1 class="titulo" id="t-fale">Fale com a equipe <span class="destaque laranja">TratorBr.</span></h1>
+      <p class="lead">Quer conhecer a plataforma, comparar planos ou esclarecer uma dúvida? Escolha um canal de atendimento ou envie sua mensagem pelo formulário.</p>
+    </div>
+  </section>
+  <div class="wrap">
+        <ul class="canais">
+          <li class="canal wa">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
+            <h2>WhatsApp</h2>
+            <p class="valor" style="margin:0" id="v-wa">+55 (43) 99103-7686</p>
+            <div class="acoes">
+              <button type="button" class="mini" data-copia="+55 43 99103-7686" data-rotulo="Copiar número"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar número</span></button>
+              <a class="mini principal" href="https://wa.me/5543991037686">Conversar pelo WhatsApp<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </li>
+          <li class="canal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <h2>E-mail</h2>
+            <p class="valor" style="margin:0">tratorbr@tratorbr.com</p>
+            <div class="acoes">
+              <button type="button" class="mini" data-copia="tratorbr@tratorbr.com" data-rotulo="Copiar e-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar e-mail</span></button>
+              <a class="mini principal" href="mailto:tratorbr@tratorbr.com">Enviar e-mail<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+            </div>
+          </li>
+          <li class="canal">
+            <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <h2>Endereço</h2>
+            <p class="valor" style="margin:0">Rua Drongo, 1569, Sala 01, Centro, Arapongas, PR, <span style="white-space:nowrap">CEP 86700-145</span></p>
+            <div class="acoes">
+              <button type="button" class="mini" data-copia="Rua Drongo, 1569, Sala 01, Centro, Arapongas, PR, CEP 86700-145" data-rotulo="Copiar endereço"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar endereço</span></button>
+              <a class="mini principal" href="#onde">Ver localização</a>
+            </div>
+          </li>
+        </ul>
+  </div>
+
+  <section class="fale" aria-label="Formulário de contato">
+    <div class="wrap fale-grid">
+      <div class="cartao rev" id="formulario">
+        <div id="area-form">
+          <h2 class="tit-form">Envie sua mensagem.</h2>
+          <p class="sub">Informe o assunto e seus dados de contato para que nossa equipe possa atender sua solicitação. Todos os campos são obrigatórios.</p>
+          <form id="form" novalidate>
+            <p class="resumo-erro" id="resumo-erro" role="alert" hidden></p>
+            <fieldset class="campo" id="c-interesse" aria-describedby="e-interesse">
+              <legend>Sobre o que você gostaria de falar?</legend>
+              <div class="chips">
+                <label><input type="radio" name="interesse" value="demo"><span>Demonstração da plataforma</span></label>
+                <label><input type="radio" name="interesse" value="planos"><span>Planos para minha empresa</span></label>
+                <label><input type="radio" name="interesse" value="suporte"><span>Suporte no aplicativo</span></label>
+                <label><input type="radio" name="interesse" value="parceria"><span>Parcerias</span></label>
+                <label><input type="radio" name="interesse" value="outro"><span>Outro assunto</span></label>
+              </div>
+              <p class="dica" id="dica" hidden></p>
+              <p class="erro-msg" id="e-interesse" hidden></p>
+            </fieldset>
+            <div class="linha2">
+              <div class="campo" id="c-nome"><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Informe seu nome" aria-describedby="e-nome"><p class="erro-msg" id="e-nome" hidden></p></div>
+              <div class="campo" id="c-empresa"><label for="empresa">Empresa ou revenda</label><input id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Informe sua empresa ou atividade" aria-describedby="e-empresa"><p class="erro-msg" id="e-empresa" hidden></p></div>
+            </div>
+            <div class="linha2 larga">
+              <div class="campo" id="c-email"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Informe seu e-mail" aria-describedby="e-email"><p class="erro-msg" id="e-email" hidden></p></div>
+              <div class="campo" id="c-whats"><label for="whats">WhatsApp com DDD</label>
+                <div class="fone">
+                  <select id="ddi" name="ddi" aria-label="Código do país">
+                    <option value="55" selected>BR +55</option>
+                    <option value="54">AR +54</option>
+                    <option value="595">PY +595</option>
+                    <option value="598">UY +598</option>
+                    <option value="591">BO +591</option>
+                    <option value="56">CL +56</option>
+                    <option value="1">EUA +1</option>
+                  </select>
+                  <input id="whats" name="whats" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="Informe o número com DDD" aria-describedby="e-whats">
+                </div>
+                <p class="erro-msg" id="e-whats" hidden></p></div>
+            </div>
+            <div class="campo" id="c-msg"><label for="msg">Mensagem <span class="conta" id="conta">0/1.000 caracteres</span></label><textarea id="msg" name="msg" maxlength="1000" placeholder="Conte como podemos ajudar" aria-describedby="e-msg"></textarea><p class="erro-msg" id="e-msg" hidden></p></div>
+            <div class="envio">
+              <button type="submit" class="btn btn-prim">Continuar no WhatsApp<span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button>
+              <small>Revise e envie a mensagem no aplicativo que será aberto. Seus dados serão tratados para atender à sua solicitação, conforme a Política de Privacidade. <a href="politicas.html">Consultar Política de Privacidade</a>.</small>
+            </div>
+          </form>
+        </div>
+        <div class="pronto" id="pronto" hidden tabindex="-1" aria-live="polite">
+          <span class="selo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h2 id="pronto-tit">Continue no WhatsApp.</h2>
+          <p>Revise e envie a mensagem no aplicativo que será aberto. Se o WhatsApp não abrir, use o botão abaixo.</p>
+          <dl id="pronto-dl"></dl>
+          <div class="acoes">
+            <a class="btn btn-prim" id="pronto-wa" href="https://wa.me/5543991037686">Abrir o WhatsApp<span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+            <button type="button" class="link-seta" id="de-novo">Editar mensagem</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="previa rev" aria-label="Mensagem que será enviada no WhatsApp">
+        <div class="cab"><img src="media/avatar.png" alt="" width="40" height="40"><div><b>TratorBr</b><span>+55 (43) 99103-7686</span></div></div>
+        <div class="conversa"><div class="balao" id="balao"></div></div>
+        <div class="digita" aria-hidden="true"><i></i><span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5l18-8.5L3 3.5v6.6l12 1.9-12 1.9z"/></svg></span></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="local" id="onde" aria-labelledby="t-local">
+    <div class="wrap local-grid">
+      <div class="rev">
+        <h2 class="titulo" id="t-local">Onde <span class="destaque laranja">estamos</span></h2>
+        <address>Rua Drongo, 1569, Sala 01<span>Centro, Arapongas, PR, <span style="display:inline;white-space:nowrap;font-size:1em;color:inherit">CEP 86700-145</span>, Brasil.</span></address>
+        <div class="acoes">
+          <a class="btn btn-prim" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Drongo+1569+Arapongas+PR">Abrir no Google Maps<span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+          <button type="button" class="mini" data-copia="Rua Drongo, 1569, Sala 01, Centro, Arapongas, PR, CEP 86700-145" data-rotulo="Copiar endereço"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar endereço</span></button>
+        </div>
+      </div>
+      <a class="mapa rev" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Drongo+1569+Arapongas+PR" aria-label="Abrir no Google Maps o endereço da TratorBr">
+        <svg class="topo-linhas" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.4">
+            <path d="M250 120c58 0 98 30 98 66s-44 64-100 62-92-30-90-64 34-64 92-64z"/>
+            <path d="M250 92c84 0 136 42 134 94s-62 92-140 90-128-44-124-94 46-90 130-90z"/>
+            <path d="M246 62c108 2 176 56 172 124s-80 120-180 118-166-58-160-124S138 60 246 62z"/>
+            <path d="M242 30c134 2 216 70 212 156s-100 150-224 148S24 260 30 176 108 28 242 30z"/>
+            <path d="M238 -4c160 2 256 84 252 190s-120 182-266 180S-10 280-4 176 78-6 238-4z"/>
+            <path d="M230 -40c186 4 300 100 294 226s-140 214-310 210S-46 300-40 176 44-44 230-40z"/>
+          </g>
+          <g fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1">
+            <path d="M0 330 C120 300 200 360 320 320 S470 300 500 310"/>
+            <path d="M0 360 C140 330 220 390 340 350 S480 340 500 345"/>
+            <path d="M0 60 C110 90 180 30 300 70 S460 90 500 70"/>
+          </g>
+        </svg>
+        <span class="cidade">Arapongas, PR</span>
+        <span class="onda" aria-hidden="true"></span><span class="onda b" aria-hidden="true"></span>
+        <span class="pino" aria-hidden="true"><svg viewBox="0 0 40 52"><path d="M20 51s18-17.2 18-31A18 18 0 0 0 2 20c0 13.8 18 31 18 31z" fill="#FF6633"/><circle cx="20" cy="20" r="7" fill="#fff"/></svg></span>
+        <span class="ficha"><span><b>Rua Drongo, 1569, Sala 01</b><span>Centro, Arapongas, PR. Abrir no Google Maps</span></span><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></i></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="final" id="demo" aria-labelledby="t-final">
+    <div class="wrap">
+      <div>
+        <h2 class="titulo" id="t-final">Quer conhecer a plataforma <span class="destaque laranja">na prática?</span></h2>
+        <p>Agende uma demonstração para ver os recursos da TratorBr e conversar sobre a aplicação na sua operação.</p>
+      </div>
+      <div class="acoes">
+        <a class="btn btn-prim" href="https://calendly.com/tratorbr/tratorbr">Agendar demonstração<span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+        <a class="link-seta" href="ajuda.html">Consultar a Central de ajuda</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="media/logo-branco.svg" alt="TratorBr Negócios Agrícolas" width="218" height="32" style="height:32px;width:auto"><p style="margin:18px 0 0;max-width:22em">Conectando o campo à tecnologia.<br>Arapongas, PR.</p></div>
+      <div><h4>Plataforma</h4><ul><li><a href="sobre-app.html">Sobre o app</a></li><li><a href="planos.html">Planos</a></li><li><a href="planos-creditos.html">Créditos</a></li><li><a href="mercadobr.html">MercadoBr</a></li></ul></div>
+      <div><h4>Empresa e atendimento</h4><ul><li><a href="quem-somos.html">Quem somos</a></li><li><a href="ajuda.html">Central de ajuda</a></li><li><a href="contato.html">Contato</a></li><li><a href="https://www.tratorbr.com/admin/login">Painel Administrativo</a></li></ul></div>
+      <div><h4>Baixe o aplicativo</h4><ul><li><a href="https://play.google.com/store/apps/details?id=br.com.tratorbr.TratorBR">Google Play</a></li><li><a href="https://apps.apple.com/br/app/tratorbr/id6748466764">App Store</a></li></ul><h4 class="h4-seg">Acompanhe a TratorBr</h4><ul><li><a href="https://www.instagram.com/tratorbr.oficial/">Instagram</a></li><li><a href="https://www.linkedin.com/company/trator-br/">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="base"><span>© 2026 TratorBr. Todos os direitos reservados.</span><span style="display:flex;flex-wrap:wrap;gap:20px"><a href="politicas.html">Termos e privacidade</a><a href="excluir-conta.html">Excluir conta</a><a href="politicas.html#p3">Preferências de cookies</a></span></div>
+  </div>
+</footer>
+
+<div class="cta-fixo" id="cta-fixo"><a class="btn btn-prim" href="https://calendly.com/tratorbr/tratorbr">Agendar demonstração<span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></div>
+
+<script>
+(function(){
+  var calmo=window.matchMedia('(prefers-reduced-motion: reduce)').matches, temIO='IntersectionObserver' in window;
+  var fixo=document.getElementById('cta-fixo'), formVisivel=true;
+  function onScroll(){ fixo.classList.toggle('on', window.scrollY>560 && !formVisivel); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  if(temIO){ new IntersectionObserver(function(es){ es.forEach(function(e){ formVisivel=e.isIntersecting; onScroll(); }); },{threshold:0}).observe(document.getElementById('formulario')); }
+  onScroll();
+  document.querySelectorAll('video').forEach(function(v){ var p=v.play&&v.play(); if(p&&p.catch){p.catch(function(){});} });
+  function ao(el, fn, lim){ if(!temIO){fn();return;} var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.disconnect(); fn(); } }); },{threshold:lim||.3}); io.observe(el); }
+  if(!calmo && temIO){
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.rev').forEach(function(el,i){
+      if(el.getBoundingClientRect().top > window.innerHeight){ el.classList.add('antes'); el.style.transitionDelay=((i%3)*90)+'ms'; ao(el,function(){ el.classList.remove('antes'); },.12); }
+    });
+  }
+
+  // copiar
+  function copia(txt){
+    if(navigator.clipboard && window.isSecureContext){ return navigator.clipboard.writeText(txt); }
+    return new Promise(function(ok,falha){
+      var t=document.createElement('textarea'); t.value=txt; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select();
+      var deu=false; try{ deu=document.execCommand('copy'); }catch(e){ deu=false; }
+      document.body.removeChild(t); deu?ok():falha(new Error('copia bloqueada'));
+    });
+  }
+  document.querySelectorAll('[data-copia]').forEach(function(b){
+    var rot=b.querySelector('span'), tm=null;
+    b.addEventListener('click', function(){
+      copia(b.dataset.copia).then(function(){ b.classList.add('ok'); rot.textContent='Copiado.'; },
+        function(){ rot.textContent='Não foi possível copiar. Selecione o texto e copie manualmente.'; })
+      .then(function(){ clearTimeout(tm); tm=setTimeout(function(){ b.classList.remove('ok'); rot.textContent=b.dataset.rotulo; },2200); });
+    });
+  });
+
+  // formulário
+  var form=document.getElementById('form'), dica=document.getElementById('dica'), msg=document.getElementById('msg'), conta=document.getElementById('conta');
+  var ddi=document.getElementById('ddi'), whats=document.getElementById('whats');
+  var INT={
+    demo:{n:'Demonstração da plataforma',p:'Conte como podemos ajudar',d:'Se preferir, <a href="https://calendly.com/tratorbr/tratorbr">escolha um horário na agenda</a>.'},
+    planos:{n:'Planos para minha empresa',p:'Conte como podemos ajudar',d:'Compare os recursos em <a href="planos.html">Planos</a>. Nossa equipe pode ajudar na escolha.'},
+    suporte:{n:'Suporte no aplicativo',p:'Conte como podemos ajudar',d:'Consulte também a <a href="ajuda.html">Central de ajuda</a>.'},
+    parceria:{n:'Parcerias',p:'Conte como podemos ajudar',d:''},
+    outro:{n:'Outro assunto',p:'Conte como podemos ajudar',d:''}
+  };
+  form.querySelectorAll('input[name=interesse]').forEach(function(r){ r.addEventListener('change', function(){
+    var i=INT[r.value]; msg.placeholder=i.p; if(i.d){ dica.innerHTML=i.d; dica.hidden=false; } else { dica.hidden=true; }
+    if(tentou) valida(); }); });
+  msg.addEventListener('input', function(){ conta.textContent=msg.value.length.toLocaleString('pt-BR')+'/1.000 caracteres'; });
+  function soDig(s){ return s.replace(/\D/g,''); }
+  function mascara(){
+    var d=soDig(whats.value);
+    if(ddi.value==='55'){ d=d.slice(0,11);
+      whats.value = d.length>10 ? '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7) : d.length>6 ? '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6) : d.length>2 ? '('+d.slice(0,2)+') '+d.slice(2) : d; }
+    else { whats.value=d.slice(0,13); }
+  }
+  whats.addEventListener('input', mascara);
+  ddi.addEventListener('change', function(){ whats.placeholder = 'Informe o número com DDD'; mascara(); if(tentou) valida(); });
+
+  var tentou=false;
+  function marca(id, erro){
+    var c=document.getElementById('c-'+id), e=document.getElementById('e-'+id);
+    c.classList.toggle('invalido', !!erro); e.textContent=erro||''; e.hidden=!erro;
+    var alvo = id==='interesse' ? null : c.querySelector(id==='whats'?'#whats':'input,textarea');
+    if(alvo) alvo.setAttribute('aria-invalid', erro?'true':'false');
+    return !erro;
+  }
+  function valida(){
+    var v=form.elements, erros=[];
+    var int=form.querySelector('input[name=interesse]:checked');
+    if(!marca('interesse', int?'':'Selecione um assunto.')) erros.push('interesse');
+    var nome=v.nome.value.trim();
+    if(!marca('nome', nome.length<2?'Informe seu nome.':'')) erros.push('nome');
+    if(!marca('empresa', v.empresa.value.trim().length<2?'Informe sua empresa ou atividade.':'')) erros.push('empresa');
+    var em=v.email.value.trim();
+    if(!marca('email', !em||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)?'Informe um e-mail válido.':'')) erros.push('email');
+    var d=soDig(whats.value), errW='';
+    if(!d) errW='Confira o código do país e o número com DDD.';
+    else if(ddi.value==='55' && (d.length<10||d.length>11)) errW='Confira o código do país e o número com DDD.';
+    else if(ddi.value!=='55' && (d.length<6||d.length>13)) errW='Confira o código do país e o número com DDD.';
+    if(!marca('whats', errW)) erros.push('whats');
+    var m=msg.value.trim();
+    if(!marca('msg', !m||m.length<10?'Escreva sua mensagem.':m.length>1000?'Sua mensagem deve ter até 1.000 caracteres.':'')) erros.push('msg');
+    return erros;
+  }
+  form.addEventListener('input', function(){ if(tentou) valida(); });
+  // prévia viva da mensagem do WhatsApp (mesmo texto montado no envio)
+  var balao=document.getElementById('balao'), pulsaT=null;
+  function linha(rot, val){ var f=document.createDocumentFragment(); f.appendChild(document.createTextNode(rot)); var b=document.createElement('span'); if(val){ b.className='dado'; b.textContent=val; } else { b.className='vazio'; b.textContent='…'; } f.appendChild(b); f.appendChild(document.createTextNode('\n')); return f; }
+  function previa(){
+    var v=form.elements, ck=form.querySelector('input[name=interesse]:checked'), d=soDig(whats.value);
+    balao.textContent='';
+    balao.appendChild(linha('Olá! Assunto: ', ck?INT[ck.value].n:''));
+    balao.appendChild(linha('Nome: ', v.nome.value.trim()));
+    balao.appendChild(linha('Empresa: ', v.empresa.value.trim()));
+    balao.appendChild(linha('E-mail: ', v.email.value.trim()));
+    balao.appendChild(linha('WhatsApp: ', d?('+'+ddi.value+' '+whats.value):''));
+    balao.appendChild(document.createTextNode('\n'));
+    var m=document.createElement('span'); var mt=msg.value.trim(); m.className=mt?'':'vazio'; m.textContent=mt||'…'; balao.appendChild(m);
+    var h=document.createElement('span'); h.className='hora'; var t=new Date(); h.innerHTML=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5l4 4 8-9M10 16.5l1 1 9-10"/></svg>'; balao.appendChild(h);
+    if(!calmo){ balao.classList.add('pulsa'); clearTimeout(pulsaT); pulsaT=setTimeout(function(){ balao.classList.remove('pulsa'); },160); }
+  }
+  form.addEventListener('input', previa); form.addEventListener('change', previa); previa();
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); tentou=true;
+    var erros=valida(), resumo=document.getElementById('resumo-erro');
+    if(erros.length){
+      resumo.textContent = 'Confira os campos indicados antes de enviar.';
+      resumo.hidden=false;
+      var p=erros[0], alvo = p==='interesse' ? form.querySelector('input[name=interesse]') : document.getElementById(p);
+      alvo.focus({preventScroll:true}); document.getElementById('c-'+p).scrollIntoView({behavior:calmo?'auto':'smooth',block:'center'});
+      return;
+    }
+    resumo.hidden=true;
+    var v=form.elements, int=form.querySelector('input[name=interesse]:checked').value;
+    var dl=document.getElementById('pronto-dl'); dl.textContent='';
+    [['Assunto',INT[int].n],['Empresa',v.empresa.value.trim()],['E-mail',v.email.value.trim()],['WhatsApp','+'+ddi.value+' '+whats.value]].forEach(function(r){
+      var dt=document.createElement('dt'), dd=document.createElement('dd'); dt.textContent=r[0]; dd.textContent=r[1]; dl.appendChild(dt); dl.appendChild(dd); });
+    var texto='Olá! Assunto: '+INT[int].n+'\nNome: '+v.nome.value.trim()+'\nEmpresa: '+v.empresa.value.trim()+'\nE-mail: '+v.email.value.trim()+'\nWhatsApp: +'+ddi.value+' '+whats.value+'\n\n'+msg.value.trim();
+    var urlWa='https://wa.me/5543991037686?text='+encodeURIComponent(texto);
+    document.getElementById('pronto-wa').href=urlWa;
+    window.open(urlWa,'_blank','noopener');
+    document.getElementById('area-form').hidden=true;
+    var pr=document.getElementById('pronto'); pr.hidden=false; pr.focus({preventScroll:true});
+    document.getElementById('formulario').scrollIntoView({behavior:calmo?'auto':'smooth',block:'start'});
+  });
+  document.getElementById('de-novo').addEventListener('click', function(){
+    document.getElementById('pronto').hidden=true; document.getElementById('area-form').hidden=false; document.getElementById('nome').focus();
+  });
+})();
+</script>
+<script>(function(){var t=document.getElementById('topo');if(!t)return;var b=t.querySelector('.abre-menu'),m=t.querySelector('.menu');if(!b||!m)return;var aqui=location.pathname.split('/').pop()||'index.html';m.querySelectorAll('a').forEach(function(a){if(a.getAttribute('href')===aqui)a.setAttribute('aria-current','page')});function f(abrir){t.classList.toggle('aberto',abrir);document.body.classList.toggle('menu-aberto',abrir);b.setAttribute('aria-expanded',abrir);b.setAttribute('aria-label',abrir?'Fechar menu':'Abrir menu')}b.addEventListener('click',function(){f(!t.classList.contains('aberto'))});m.addEventListener('click',function(e){if(e.target.closest('a'))f(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')f(false)});window.addEventListener('resize',function(){if(innerWidth>1020)f(false)})})();</script>
+</body>
+</html>
