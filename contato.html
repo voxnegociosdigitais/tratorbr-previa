@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fale com a equipe | TratorBr</title>
 <meta name="description" content="Entre em contato com a TratorBr para conhecer a plataforma, esclarecer dúvidas sobre planos ou receber orientações de uso.">
@@ -233,6 +233,8 @@ footer .base{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,
 footer .h4-seg{margin-top:26px}
 @media (min-width:1200px){.menu a{white-space:nowrap}}
 @media (min-width:1021px) and (max-width:1199px){.menu{gap:12px;font-size:14px}}
+/* sem botão fixo no celular */
+.cta-fixo{display:none!important}
 </style>
 </head>
 <body>
@@ -367,7 +369,7 @@ body{padding-top:0}
                     <option value="56">CL +56</option>
                     <option value="1">EUA +1</option>
                   </select>
-                  <input id="whats" name="whats" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="Informe o número com DDD" aria-describedby="e-whats">
+                  <input id="whats" name="whats" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(43) 99999-9999" aria-describedby="e-whats">
                 </div>
                 <p class="erro-msg" id="e-whats" hidden></p></div>
             </div>

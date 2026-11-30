@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TratorBr | O valor certo da máquina agrícola usada</title>
 <meta name="description" content="App para concessionárias e revendas avaliarem máquinas agrícolas usadas: o maior banco de dados do Brasil, checklist com fotos e 3 preços na tela (repasse, revenda e consumidor). Agende uma demonstração.">
@@ -38,7 +37,7 @@ body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--fonte
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--noite)}
 ::selection{background:var(--laranja);color:#1A0E08}
 a{color:inherit}
-img,video{max-width:100%;display:block}
+img,video{max-width:100%;height:auto;display:block}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1240px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
@@ -367,8 +366,15 @@ body.menu-aberto{overflow:hidden}
 @media (min-width:861px){.etapa-painel:not(.on){display:none}.etapa-painel.on{animation:ep-entra .45s var(--ease)}}
 @keyframes ep-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (max-width:860px){
- .etapa-trilho{display:none}
- .etapa-painel{grid-template-columns:minmax(0,1fr);margin-top:18px}
+ .etapa-trilho{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--gut-r)) 0 calc(-1 * var(--gut-l));padding:2px var(--gut-r) 6px var(--gut-l);scrollbar-width:none}
+ .etapa-trilho::-webkit-scrollbar{display:none}
+ .etapa-tab{flex:0 0 auto;scroll-snap-align:start;padding:10px 14px 12px;gap:10px}
+ .et-n{width:30px;height:30px;font-size:15px}
+ .et-txt small{display:none}
+ .et-txt b{font-size:16px;margin:0;white-space:nowrap}
+ .etapa-painel{grid-template-columns:minmax(0,1fr);margin-top:12px;gap:22px}
+ .etapa-painel:not(.on){display:none}
+ .ep-texto h3{margin-top:10px}
  .ep-vis{height:320px}
 }
 
@@ -515,6 +521,8 @@ footer .h4-seg{margin-top:26px}
 .bm-nums{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
 .bm-nums b{display:block;font-size:clamp(36px,3.8vw,54px);font-weight:900;line-height:1;color:var(--laranja);letter-spacing:-0.02em;white-space:nowrap}
 .bm-nums span{display:block;margin-top:6px;font-size:17px;font-weight:600;color:rgba(255,255,255,.8)}
+/* sem botão fixo no celular */
+.cta-fixo{display:none!important}
 </style>
 <body>
 <!-- FAIXA DE COTAÇÕES (igual em todas as páginas). Colar logo depois de <body>/antes do <header>. Valores de exemplo, mesma base da MercadoBr. -->
@@ -800,8 +808,8 @@ body{padding-top:0}
   (function(){
     var tabs=[].slice.call(document.querySelectorAll('.etapa-tab')), pans=[].slice.call(document.querySelectorAll('.etapa-painel'));
     if(!tabs.length) return;
-    var i=0, timer=null, parado=false, rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function vai(n,foco){ i=(n+tabs.length)%tabs.length; tabs.forEach(function(t,j){ var on=j===i; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; t.classList.remove('anda'); }); pans.forEach(function(p,j){ p.classList.toggle('on',j===i); }); if(foco) tabs[i].focus(); if(!parado&&!rm){ void tabs[i].offsetWidth; tabs[i].classList.add('anda'); } }
+    var i=0, timer=null, parado=false, rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(max-width:860px)').matches;
+    function vai(n,foco){ i=(n+tabs.length)%tabs.length; tabs.forEach(function(t,j){ var on=j===i; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; t.classList.remove('anda'); }); pans.forEach(function(p,j){ p.classList.toggle('on',j===i); }); var tr=tabs[i].parentNode; if(tr.scrollWidth>tr.clientWidth) tr.scrollTo({left:Math.max(0,tabs[i].offsetLeft-tr.offsetLeft-20),behavior:'smooth'}); if(foco) tabs[i].focus(); if(!parado&&!rm){ void tabs[i].offsetWidth; tabs[i].classList.add('anda'); } }
     function auto(){ clearInterval(timer); if(parado||rm) return; timer=setInterval(function(){ vai(i+1); },7000); }
     function para(){ parado=true; clearInterval(timer); tabs.forEach(function(t){t.classList.remove('anda');}); }
     tabs.forEach(function(t,j){ t.addEventListener('click',function(){ para(); vai(j); }); t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){para();vai(i+1,true);e.preventDefault();} if(e.key==='ArrowLeft'){para();vai(i-1,true);e.preventDefault();} }); });

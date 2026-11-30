@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quem somos | TratorBr</title>
 <meta name="description" content="A TratorBr nasceu da experiência do Taciba, com mais de 20 anos no mercado de máquinas agrícolas e dono de concessionária. O app nasceu em 2020.">
@@ -38,7 +37,7 @@ body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--fonte
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--noite)}
 ::selection{background:var(--laranja);color:#1A0E08}
 a{color:inherit}
-img,video{max-width:100%;display:block}
+img,video{max-width:100%;height:auto;display:block}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1240px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
@@ -112,6 +111,8 @@ footer .h4-seg{margin-top:26px}
 @media (max-width:860px){.final-foto{max-width:none}}
 
 
+/* sem botão fixo no celular */
+.cta-fixo{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .pg-abre{background:radial-gradient(120% 120% at 85% 20%,#1F4A51 0%,var(--petroleo) 45%,var(--noite) 100%);color:#fff;padding-top:calc(var(--topo-h) + clamp(48px,6vw,80px));padding-bottom:clamp(64px,7vw,100px);overflow:hidden}
@@ -211,7 +212,7 @@ body{padding-top:0}
     </nav>
     <div class="topo-acoes">
       <a class="entrar" href="https://www.tratorbr.com/admin/login">Entrar</a>
-      <a class="btn btn-prim" href="#demo">Agendar demonstração</a>
+      <a class="btn btn-prim" href="https://calendly.com/tratorbr/tratorbr">Agendar demonstração</a>
       <button class="abre-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal"><i></i></button>
     </div>
   </div>

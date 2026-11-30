@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planos | TratorBr</title>
 <meta name="description" content="Planos da TratorBr: Bronze para consultar o valor, Prata para avaliar com checklist e fotos, Ouro para fechar negócio com laudo e 3 preços. Planos para empresa e individual.">
@@ -38,7 +37,7 @@ body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--fonte
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--noite)}
 ::selection{background:var(--laranja);color:#1A0E08}
 a{color:inherit}
-img,video{max-width:100%;display:block}
+img,video{max-width:100%;height:auto;display:block}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1240px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
@@ -191,6 +190,9 @@ footer .h4-seg{margin-top:26px}
 .pl.ouro h3{color:#F3CF6A}
 .pl-preco b i{font-style:normal;font-size:18px;font-weight:700;color:var(--apoio);margin-left:4px;letter-spacing:0}
 .pl.ouro .pl-preco b i{color:rgba(255,255,255,.7)}
+@media (max-width:560px){.pl-ferr li{grid-template-columns:24px minmax(0,1fr);gap:0 10px}.pl-ferr li span{grid-column:2}.pl{padding:26px 22px}}
+/* sem botão fixo no celular */
+.cta-fixo{display:none!important}
 </style>
 <body>
 <!-- FAIXA DE COTAÇÕES (igual em todas as páginas). Colar logo depois de <body>/antes do <header>. Valores de exemplo, mesma base da MercadoBr. -->
